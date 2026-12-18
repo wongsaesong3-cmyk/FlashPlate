@@ -1,0 +1,8 @@
+{
+  "appId": "com.flashplate.app",
+  "appName": "FlashPlate",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

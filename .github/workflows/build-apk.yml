@@ -30,21 +30,17 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Add Android platform if missing
+      - name: Create Android project
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          rm -rf android
+          npx cap add android
+          npx cap sync android
 
-      - name: Sync web files to Android
-        run: npx cap sync android
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
-
-      - name: Build Debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Accept Android licenses & build APK
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
